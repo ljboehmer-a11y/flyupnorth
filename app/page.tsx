@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plane, MapPin, Phone, Mail, ChevronDown, Menu, X } from "lucide-react";
+import { Plane, MapPin, Phone, Mail, Menu, X } from "lucide-react";
 
 // Fluid container: full-width up to ~1600px with padding that scales with viewport
 const container = "w-full max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-14 xl:px-20 2xl:px-28";
@@ -107,12 +107,8 @@ function Hero() {
               Northern Michigan from above.{" "}
               <span className="text-amber-500">Inverted.</span>
             </h1>
-            <p className="text-slate-300 text-lg xl:text-xl 2xl:text-2xl leading-relaxed mb-4">
+            <p className="text-slate-300 text-lg xl:text-xl 2xl:text-2xl leading-relaxed mb-10 xl:mb-12">
               Northern Michigan from a perspective that changes everything.
-            </p>
-            <p className="text-slate-400 text-base xl:text-lg leading-relaxed mb-10 xl:mb-12">
-              Aerobatic flight experiences over Grand Traverse Bay. 1995 Zlin
-              242L. Certified instruction. Two seats.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a
@@ -138,11 +134,6 @@ function Hero() {
           </div>
         </div>
 
-        <div className="mt-16 xl:mt-24 flex justify-center">
-          <a href="#experience" aria-label="Scroll to experience">
-            <ChevronDown className="w-6 h-6 text-slate-500 animate-bounce" />
-          </a>
-        </div>
       </div>
     </section>
   );
@@ -227,7 +218,7 @@ function Aircraft() {
             <p className="text-slate-400 text-base xl:text-lg leading-relaxed mb-10">
               The Zlin 242L is a Czech aerobatic trainer used by military and
               civilian programs worldwide. Inverted oil system, negative-g
-              fuel, carbon spar. It does not feel like a Cessna.
+              fuel, carbon spar. Pure fun.
             </p>
 
             <div className="divide-y divide-slate-800">
@@ -272,7 +263,7 @@ function Pilots() {
               IFR proficiency and upset recovery.
             </h2>
             <p className="text-slate-400 text-base xl:text-lg leading-relaxed mb-6">
-              60–75 minute sessions designed for instrument-rated pilots who
+              2-hour sessions designed for instrument-rated pilots who
               want unusual attitude training and aerobatic currency. Ground
               brief, flight, and debrief included.
             </p>
@@ -294,7 +285,7 @@ function Pilots() {
             </ul>
             <div className="flex items-baseline gap-3 mb-8 xl:mb-10">
               <span className="text-amber-500 text-3xl xl:text-4xl font-black">$700</span>
-              <span className="text-slate-500 text-sm xl:text-base">/ 60–75 min session</span>
+              <span className="text-slate-500 text-sm xl:text-base">/ 2-hour session</span>
             </div>
             <a
               href="#contact"
