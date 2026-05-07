@@ -1,9 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Plane, MapPin, Phone, Mail, Menu, X } from "lucide-react";
+import Script from "next/script";
+import { Plane, MapPin, Phone, Mail, Menu, X, Calendar, MessageSquare } from "lucide-react";
 
-// Fluid container: full-width up to ~1600px with padding that scales with viewport
+// TODO: After creating your Cal.com account, replace this with your actual link
+// e.g. "flyupnorth/aerobatic-intro" or "yourname/aerobatic-flight"
+// Leave as null to show the scheduling placeholder UI
+const CAL_LINK: string | null = null;
+
 const container = "w-full max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-14 xl:px-20 2xl:px-28";
 
 function LogoMark() {
@@ -29,6 +34,7 @@ function Header() {
     { label: "Experience", href: "#experience" },
     { label: "Aircraft", href: "#aircraft" },
     { label: "Pilots", href: "#pilots" },
+    { label: "Schedule", href: "#schedule" },
     { label: "Contact", href: "#contact" },
   ];
 
@@ -39,7 +45,6 @@ function Header() {
           <LogoMark />
         </a>
 
-        {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-8 xl:gap-12">
           {navLinks.map((link) => (
             <a
@@ -51,14 +56,13 @@ function Header() {
             </a>
           ))}
           <a
-            href="#contact"
+            href="#schedule"
             className="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-sm xl:text-base px-6 py-2.5 rounded-xl transition-colors"
           >
             Book Now
           </a>
         </nav>
 
-        {/* Mobile toggle */}
         <button
           className="md:hidden text-slate-300 hover:text-white"
           onClick={() => setMobileOpen((v) => !v)}
@@ -68,7 +72,6 @@ function Header() {
         </button>
       </div>
 
-      {/* Mobile menu */}
       {mobileOpen && (
         <div className="md:hidden border-t border-slate-800 bg-slate-900 px-5 py-5 flex flex-col gap-5">
           {navLinks.map((link) => (
@@ -82,7 +85,7 @@ function Header() {
             </a>
           ))}
           <a
-            href="#contact"
+            href="#schedule"
             className="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-sm px-5 py-3 rounded-xl text-center transition-colors"
             onClick={() => setMobileOpen(false)}
           >
@@ -112,7 +115,7 @@ function Hero() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a
-                href="#contact"
+                href="#schedule"
                 className="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-8 xl:px-10 py-4 xl:py-5 rounded-xl text-center transition-colors text-sm xl:text-base"
               >
                 Book an Experience
@@ -133,7 +136,6 @@ function Hero() {
             </span>
           </div>
         </div>
-
       </div>
     </section>
   );
@@ -195,7 +197,7 @@ function Experience() {
 
 function Aircraft() {
   const specs = [
-    ["Aircraft", "1995 Zlin 242L"],
+    ["Aircraft", "Zlin 242L"],
     ["Engine", "Lycoming AEIO-360 (aerobatic, inverted oil system)"],
     ["G-envelope", "+6g / -3g aerobatic certified"],
     ["Prop", "MT constant-speed (overhauled 2025)"],
@@ -210,7 +212,7 @@ function Aircraft() {
         <div className="grid lg:grid-cols-2 gap-12 xl:gap-20 2xl:gap-28 items-center">
           <div>
             <p className="text-amber-500 text-xs xl:text-sm font-semibold tracking-widest uppercase mb-3">
-              The machine
+              Our Airplane
             </p>
             <h2 className="text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-black text-white tracking-tight mb-6 xl:mb-8">
               Built for this.
@@ -288,12 +290,150 @@ function Pilots() {
               <span className="text-slate-500 text-sm xl:text-base">/ 2-hour session</span>
             </div>
             <a
-              href="#contact"
+              href="#schedule"
               className="inline-block bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-8 xl:px-10 py-4 xl:py-5 rounded-xl transition-colors text-sm xl:text-base"
             >
               Schedule a Session
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function OptInCheckbox({ id = "marketing_opt_in" }: { id?: string }) {
+  const [checked, setChecked] = useState(true);
+  return (
+    <label htmlFor={id} className="flex items-start gap-3 cursor-pointer">
+      <input
+        id={id}
+        name="marketing_opt_in"
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => setChecked(e.target.checked)}
+        value="yes"
+        className="mt-0.5 w-4 h-4 accent-amber-500 flex-shrink-0 cursor-pointer"
+      />
+      <span className="text-slate-500 text-xs leading-relaxed">
+        I agree to receive occasional updates about Fly Up North experiences, availability,
+        and seasonal offers. You can unsubscribe at any time. By submitting this form you
+        also agree to our{" "}
+        <a href="/privacy" className="text-amber-500 hover:text-amber-400 underline">
+          Privacy Policy
+        </a>
+        .
+      </span>
+    </label>
+  );
+}
+
+function Schedule() {
+  return (
+    <section id="schedule" className="py-20 lg:py-28 xl:py-36 bg-slate-950">
+      <div className={container}>
+        <div className="mb-12 xl:mb-16">
+          <p className="text-amber-500 text-xs xl:text-sm font-semibold tracking-widest uppercase mb-3">
+            Book a flight
+          </p>
+          <h2 className="text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-black text-white tracking-tight">
+            Pick a time.
+          </h2>
+          <p className="text-slate-400 mt-4 text-base xl:text-lg 2xl:text-xl">
+            Select a session below. Weather holds happen — we reschedule, not cancel.
+          </p>
+        </div>
+
+        {CAL_LINK ? (
+          <>
+            {/* Cal.com inline embed — activated once CAL_LINK is set */}
+            <Script
+              id="cal-embed-init"
+              strategy="lazyOnload"
+              dangerouslySetInnerHTML={{
+                __html: `
+                  (function(C,A,L){
+                    let p=function(a,ar){a.q.push(ar)};
+                    let d=C.document;
+                    C.Cal=C.Cal||function(){
+                      let cal=C.Cal,ar=arguments;
+                      if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}
+                      if(ar[0]===L){const api=function(){p(api,arguments)};const ns=ar[1];api.q=api.q||[];typeof ns==="string"?(cal.ns[ns]=api)&&p(api,ar):p(cal,ar);return}
+                      p(cal,ar)
+                    }
+                  })(window,"https://app.cal.com/embed/embed.js","init");
+                  Cal("init","fun",{origin:"https://cal.com"});
+                  Cal.ns["fun"]("inline",{
+                    elementOrSelector:"#cal-inline",
+                    calLink:"${CAL_LINK}",
+                    layout:"month_view"
+                  });
+                  Cal.ns["fun"]("ui",{
+                    "styles":{"branding":{"brandColor":"#f59e0b"}},
+                    "hideEventTypeDetails":false,
+                    "layout":"month_view"
+                  });
+                `,
+              }}
+            />
+            <div
+              id="cal-inline"
+              className="w-full rounded-2xl overflow-hidden bg-slate-800"
+              style={{ height: 660 }}
+            />
+          </>
+        ) : (
+          /* Placeholder shown until CAL_LINK is configured */
+          <div className="bg-slate-800 border border-slate-700 border-dashed rounded-2xl p-10 xl:p-16 text-center">
+            <div className="w-14 h-14 bg-slate-700 rounded-2xl flex items-center justify-center mx-auto mb-6">
+              <Calendar className="w-7 h-7 text-amber-500" />
+            </div>
+            <h3 className="text-white font-bold text-xl xl:text-2xl mb-3">
+              Online scheduling coming soon.
+            </h3>
+            <p className="text-slate-400 text-sm xl:text-base mb-6 max-w-md mx-auto">
+              Use the contact form below or call directly to book your session.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href="tel:+12317149622"
+                className="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-8 py-3 rounded-xl text-sm transition-colors"
+              >
+                Call 231.714.9622
+              </a>
+              <a
+                href="#contact"
+                className="bg-slate-700 hover:bg-slate-600 border border-slate-600 text-white font-bold px-8 py-3 rounded-xl text-sm transition-colors"
+              >
+                Send a Message
+              </a>
+            </div>
+          </div>
+        )}
+
+        {/* Contact info alongside scheduler */}
+        <div className="mt-10 xl:mt-14 grid sm:grid-cols-3 gap-5 xl:gap-8">
+          {[
+            { icon: Phone, label: "Phone", value: "231.714.9622", href: "tel:+12317149622" },
+            { icon: MapPin, label: "Location", value: "Cherry Capital Airport (KTVC), Traverse City, MI", href: null },
+            { icon: Mail, label: "Hours", value: "By appointment — weekdays and weekends", href: null },
+          ].map(({ icon: Icon, label, value, href }) => (
+            <div key={label} className="bg-slate-800 border border-slate-700 rounded-2xl p-6 xl:p-8 flex items-start gap-4">
+              <div className="w-10 h-10 bg-slate-700 rounded-xl flex items-center justify-center flex-shrink-0">
+                <Icon className="w-4 h-4 text-amber-500" />
+              </div>
+              <div>
+                <div className="text-slate-500 text-xs uppercase tracking-widest mb-1">{label}</div>
+                {href ? (
+                  <a href={href} className="text-white font-medium text-sm xl:text-base hover:text-amber-400 transition-colors">
+                    {value}
+                  </a>
+                ) : (
+                  <div className="text-white font-medium text-sm xl:text-base">{value}</div>
+                )}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -307,9 +447,8 @@ function Contact() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
-    const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form));
-    // TODO: wire up to /api/contact when ready (add Resend or Formspree)
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    // TODO: wire up to /api/contact (add Resend or Formspree)
     await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -320,81 +459,46 @@ function Contact() {
   }
 
   return (
-    <section id="contact" className="py-20 lg:py-28 xl:py-36 bg-slate-950">
+    <section id="contact" className="py-20 lg:py-28 xl:py-36 bg-slate-900">
       <div className={container}>
         <div className="mb-12 xl:mb-16">
           <p className="text-amber-500 text-xs xl:text-sm font-semibold tracking-widest uppercase mb-3">
-            Get started
+            Other inquiries
           </p>
           <h2 className="text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-black text-white tracking-tight">
-            Get in touch.
+            Questions?
           </h2>
-          <p className="text-slate-400 mt-4 text-base xl:text-lg 2xl:text-xl">
-            Ask a question, check availability, or book a flight.
+          <p className="text-slate-400 mt-4 text-base xl:text-lg">
+            Not ready to book. That is fine — send a message.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 xl:gap-20 2xl:gap-28">
-          {/* Contact info */}
-          <div>
-            <div className="space-y-8 xl:space-y-10">
-              <div className="flex items-start gap-4 xl:gap-6">
-                <div className="w-11 h-11 xl:w-14 xl:h-14 bg-slate-800 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-4 h-4 xl:w-5 xl:h-5 text-amber-500" />
-                </div>
-                <div>
-                  <div className="text-slate-500 text-xs uppercase tracking-widest mb-1">Phone</div>
-                  <a
-                    href="tel:+12317149622"
-                    className="text-white font-medium xl:text-lg hover:text-amber-400 transition-colors"
-                  >
-                    231.714.9622
-                  </a>
-                </div>
+          {/* Before you fly */}
+          <div className="bg-slate-800 border border-slate-700 rounded-2xl p-7 xl:p-10 self-start">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 bg-slate-700 rounded-xl flex items-center justify-center flex-shrink-0">
+                <MessageSquare className="w-4 h-4 text-amber-500" />
               </div>
-
-              <div className="flex items-start gap-4 xl:gap-6">
-                <div className="w-11 h-11 xl:w-14 xl:h-14 bg-slate-800 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <MapPin className="w-4 h-4 xl:w-5 xl:h-5 text-amber-500" />
-                </div>
-                <div>
-                  <div className="text-slate-500 text-xs uppercase tracking-widest mb-1">Location</div>
-                  <div className="text-white font-medium xl:text-lg">Cherry Capital Airport (KTVC)</div>
-                  <div className="text-slate-400 text-sm xl:text-base">Traverse City, MI</div>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 xl:gap-6">
-                <div className="w-11 h-11 xl:w-14 xl:h-14 bg-slate-800 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-4 h-4 xl:w-5 xl:h-5 text-amber-500" />
-                </div>
-                <div>
-                  <div className="text-slate-500 text-xs uppercase tracking-widest mb-1">Hours</div>
-                  <div className="text-white font-medium xl:text-lg">Weekdays and weekends</div>
-                  <div className="text-slate-400 text-sm xl:text-base">By appointment</div>
-                </div>
-              </div>
+              <h3 className="text-white font-bold text-base xl:text-lg">Before you fly</h3>
             </div>
-
-            <div className="mt-10 xl:mt-14 bg-slate-800 border border-slate-700 rounded-2xl p-6 xl:p-8">
-              <h3 className="text-white font-bold mb-4 text-sm xl:text-base">Before you fly</h3>
-              <ul className="space-y-3 text-slate-400 text-sm xl:text-base">
-                {[
-                  "No prior aerobatic experience required for intro flights",
-                  "Weight limit 230 lbs (parachute included)",
-                  "Eat lightly 2–3 hours before",
-                  "Weather-dependent — we reschedule, not cancel",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <span className="text-amber-500 flex-shrink-0">—</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ul className="space-y-3 xl:space-y-4 text-slate-400 text-sm xl:text-base">
+              {[
+                "No prior aerobatic experience required for intro flights",
+                "Weight limit 230 lbs (parachute included)",
+                "Eat lightly 2–3 hours before",
+                "Weather-dependent — we reschedule, not cancel",
+                "Bring a government-issued ID. Rated pilots bring your logbook.",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span className="text-amber-500 flex-shrink-0 mt-0.5">—</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Form */}
+          {/* Contact form */}
           <div>
             {submitted ? (
               <div className="bg-slate-800 border border-slate-700 rounded-2xl p-10 xl:p-14 text-center">
@@ -449,30 +553,18 @@ function Contact() {
 
                 <div>
                   <label className="block text-slate-400 text-xs uppercase tracking-widest mb-2">
-                    Experience Type
-                  </label>
-                  <select
-                    name="experience_type"
-                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 xl:py-4 text-white text-sm xl:text-base focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
-                  >
-                    <option value="">Select one</option>
-                    <option value="30min_intro">30-Minute Aerobatic Intro ($450)</option>
-                    <option value="pilot_proficiency">Pilot Proficiency / Upset Recovery ($700)</option>
-                    <option value="question">Just a question</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-slate-400 text-xs uppercase tracking-widest mb-2">
                     Message
                   </label>
                   <textarea
                     name="message"
                     rows={5}
-                    placeholder="Availability, questions, pilot certificate number if applicable..."
+                    required
+                    placeholder="What would you like to know?"
                     className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 xl:py-4 text-white placeholder-slate-500 text-sm xl:text-base focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent resize-none"
                   />
                 </div>
+
+                <OptInCheckbox id="contact_marketing_opt_in" />
 
                 <button
                   type="submit"
@@ -496,12 +588,19 @@ function Footer() {
       <div className={container}>
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <LogoMark />
-          <div className="text-slate-500 text-xs xl:text-sm space-y-1 md:text-right max-w-sm xl:max-w-md">
-            <p>© 2026 Fly Up North LLC. All rights reserved.</p>
-            <p>
-              Aerobatic flight instruction provided under FAR Part 61.
-              FAA-certificated flight instructor. Parachutes provided per 14 CFR 91.307.
-            </p>
+          <div className="flex flex-col md:items-end gap-3">
+            <div className="flex gap-6 text-xs">
+              <a href="/privacy" className="text-slate-400 hover:text-white transition-colors">
+                Privacy Policy
+              </a>
+            </div>
+            <div className="text-slate-500 text-xs space-y-1 md:text-right max-w-sm xl:max-w-md">
+              <p>© 2026 Fly Up North LLC. All rights reserved.</p>
+              <p>
+                Aerobatic flight instruction provided under FAR Part 61.
+                FAA-certificated flight instructor. Parachutes provided per 14 CFR 91.307.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -518,6 +617,7 @@ export default function Home() {
         <Experience />
         <Aircraft />
         <Pilots />
+        <Schedule />
         <Contact />
       </main>
       <Footer />
